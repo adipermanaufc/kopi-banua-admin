@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kopi Banua - Kopi Robusta Asli Banjarmasin</title>
+    <meta name="description" content="Kedai Kopi Banua, kopi robusta asli Pengaron, Banjarmasin.">
+
+    <link rel="icon" href="img/logo.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<a class="lewati" href="#utama">Langsung ke isi utama</a>
+
+<header id="atas">
+    <a class="merek" href="#atas">
+        <img src="img/logo.png" alt="Logo Kopi Banua">
+        <h1>Kopi Banua</h1>
+    </a>
+
+    <div class="tombol-kepala">
+        <button class="tombol-ikon tombol-tema" type="button" aria-label="Ganti tema">
+            <span aria-hidden="true">☾</span>
+        </button>
+
+        <button class="tombol-ikon tombol-menu" type="button"
+            aria-expanded="false" aria-controls="menu-utama" aria-label="Buka navigasi">
+            ☰
+        </button>
+    </div>
+
+    <nav aria-label="Navigasi utama">
+        <ul id="menu-utama">
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#jam-buka">Jam Buka</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="#pesan">Pesan</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="utama">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-teks">
+            <p class="label-kecil">Kedai kopi rumahan sejak 2021</p>
+
+            <h2>Kopi robusta asli Banjarmasin, disangrai setiap pagi.</h2>
+
+            <p>
+                Dari petani Pengaron langsung ke cangkir Anda.
+                Nikmati cita rasa kopi lokal dengan kualitas terbaik.
+            </p>
+
+            <div class="hero-aksi">
+                <a class="tombol tombol-utama" href="#pesan">Pesan Sekarang</a>
+                <a class="tombol tombol-garis" href="#menu">Lihat Menu</a>
+            </div>
+        </div>
+
+        <div class="hero-foto">
+            <img src="img/kedai.jpg" alt="Suasana kedai Kopi Banua">
+        </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section id="tentang">
+        <h2>Tentang Kami</h2>
+
+        <p class="pengantar">
+            Kopi Banua adalah kedai kopi rumahan yang berdiri sejak
+            2021 di Jalan Sultan Adam, Banjarmasin. Kami menggunakan
+            biji robusta dari petani Pengaron dan menyangrainya sendiri
+            setiap pagi.
+        </p>
+
+        <ul class="poin-unggul">
+            <li>
+                <h3>Biji Lokal</h3>
+                <p>Robusta Pengaron langsung dari petani lokal.</p>
+            </li>
+
+            <li>
+                <h3>Sangrai Harian</h3>
+                <p>Disangrai setiap pagi untuk menjaga kesegaran.</p>
+            </li>
+
+            <li>
+                <h3>Harga Bersahabat</h3>
+                <p>Harga mulai Rp 10.000.</p>
+            </li>
+        </ul>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+        <h2>Menu Favorit</h2>
+
+        <p class="pengantar">
+            Pilih menu favorit kamu dan nikmati cita rasa khas Kopi Banua.
+        </p>
+
+        <div class="alat-menu">
+
+            <div class="filter" role="group" aria-label="Filter kategori">
+                <button type="button" data-kategori="semua"
+                    class="aktif" aria-pressed="true">Semua</button>
+
+                <button type="button" data-kategori="Kopi"
+                    aria-pressed="false">Kopi</button>
+
+                <button type="button" data-kategori="Non-Kopi"
+                    aria-pressed="false">Non-Kopi</button>
+
+                <button type="button" data-kategori="Camilan"
+                    aria-pressed="false">Camilan</button>
+            </div>
+
+            <div class="alat-kanan">
+                <label class="tersembunyi" for="cari-menu">Cari menu</label>
+
+                <input type="search" id="cari-menu"
+                    placeholder="Cari menu..." autocomplete="off">
+
+                <label class="tersembunyi" for="urutkan">Urutkan harga</label>
+
+                <select id="urutkan">
+                    <option value="bawaan">Urutan bawaan</option>
+                    <option value="termurah">Harga termurah</option>
+                    <option value="termahal">Harga termahal</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid-menu" aria-live="polite"></div>
+
+        <p class="menu-kosong" hidden>
+            Menu tidak ditemukan. Silakan cari menu lainnya.
+        </p>
+    </section>
+
+    <!-- JAM BUKA -->
+    <section id="jam-buka">
+        <h2>Jam Buka & Paket Hemat</h2>
+
+        <div class="dua-tabel">
+            <div class="bungkus-tabel">
+                <table>
+                    <caption>Jam operasional Kopi Banua</caption>
+                    <thead>
+                        <tr>
+                            <th>Hari</th>
+                            <th>Buka</th>
+                            <th>Tutup</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Senin - Jumat</td>
+                            <td>08.00</td>
+                            <td>22.00</td>
+                        </tr>
+                        <tr>
+                            <td>Sabtu - Minggu</td>
+                            <td>09.00</td>
+                            <td>23.00</td>
+                        </tr>
+                        <tr>
+                            <td>Libur Nasional</td>
+                            <td>10.00</td>
+                            <td>21.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bungkus-tabel">
+                <table>
+                    <caption>Paket hemat</caption>
+                    <thead>
+                        <tr>
+                            <th>Paket</th>
+                            <th>Isi</th>
+                            <th>Harga</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Paket Pagi</td>
+                            <td>Kopi Tubruk + Bingka</td>
+                            <td>Rp 20.000</td>
+                        </tr>
+                        <tr>
+                            <td>Paket Nugas</td>
+                            <td>Kopi Susu + Roti Bakar</td>
+                            <td>Rp 30.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERI -->
+    <section id="galeri">
+        <h2>Galeri</h2>
+
+        <div class="galeri">
+            <figure>
+                <img src="img/kedai.jpg" alt="Kedai Kopi Banua" loading="lazy">
+                <figcaption>Suasana kedai Kopi Banua.</figcaption>
+            </figure>
+
+            <figure>
+                <img src="img/biji-kopi.jpg" alt="Biji kopi robusta" loading="lazy">
+                <figcaption>Biji kopi robusta Pengaron.</figcaption>
+            </figure>
+
+            <figure>
+                <img src="img/proses-sangrai.png" alt="Proses sangrai kopi" loading="lazy">
+                <figcaption>Proses sangrai kopi.</figcaption>
+            </figure>
+
+            <figure>
+                <video controls preload="metadata">
+                    <source src="img/proses-sangrai.mp4" type="video/mp4">
+                    Browser tidak mendukung video.
+                </video>
+                <figcaption>Video proses sangrai.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section id="testimoni">
+        <h2>Kata Pelanggan</h2>
+
+        <div class="grid-testimoni">
+            <article class="testimoni">
+                <blockquote>
+                    Kopi susu gula arennya pas, tidak terlalu manis.
+                    Tempatnya nyaman untuk mengerjakan tugas.
+                </blockquote>
+                <p class="sumber">Rina, mahasiswa</p>
+            </article>
+
+            <article class="testimoni">
+                <blockquote>
+                    Bingka kentangnya mengingatkan saya pada buatan nenek.
+                    Wajib dicoba.
+                </blockquote>
+                <p class="sumber">Pak Rahmat, pelanggan</p>
+            </article>
+
+            <article class="testimoni">
+                <blockquote>
+                    Pesan lewat situs lalu tinggal ambil. Cepat dan praktis.
+                </blockquote>
+                <p class="sumber">Dinda, pelanggan</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- PROMO -->
+    <aside class="promo">
+        <h2>Promo Hari Ini</h2>
+        <p>
+            Beli tiga Kopi Susu Gula Aren, gratis satu Wadai Bingka Kentang.
+            Berlaku sampai pukul 17.00.
+        </p>
+    </aside>
+
+    <!-- PEMESANAN -->
+    <section id="pesan">
+        <h2>Pesan Sekarang</h2>
+
+        <p class="pengantar">
+            Isi formulir berikut untuk melakukan pemesanan di Kopi Banua.
+        </p>
+
+        <form id="form-pesan" novalidate>
+
+            <fieldset>
+                <legend>Data Pemesan</legend>
+
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" name="nama"
+                    required minlength="3" maxlength="50"
+                    placeholder="Masukkan nama lengkap">
+
+                <label for="wa">Nomor WhatsApp</label>
+                <input type="tel" id="wa" name="wa"
+                    required pattern="08[0-9]{8,11}"
+                    placeholder="08xxxxxxxxxx">
+
+                <p class="petunjuk">
+                    Gunakan nomor WhatsApp yang diawali 08.
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Detail Pesanan</legend>
+
+                <label for="pilih-menu">Pilih Menu</label>
+                <select id="pilih-menu" name="menu" required>
+                    <option value="">-- Pilih Menu --</option>
+                </select>
+
+                <label for="jumlah">Jumlah</label>
+                <input type="number" id="jumlah" name="jumlah"
+                    min="1" max="20" value="1" required>
+
+                <p class="label-grup">Cara Pengambilan</p>
+
+                <div class="pilihan-radio">
+                    <label>
+                        <input type="radio" name="cara"
+                            value="Ambil di kedai" checked>
+                        Ambil di kedai
+                    </label>
+
+                    <label>
+                        <input type="radio" name="cara"
+                            value="Diantar">
+                        Diantar
+                    </label>
+                </div>
+
+                <label for="catatan">Catatan (Opsional)</label>
+                <textarea id="catatan" name="catatan"
+                    rows="3" maxlength="200"
+                    placeholder="Contoh: Kurangi gula, tanpa es"></textarea>
+            </fieldset>
+
+            <p class="perkiraan">
+                Perkiraan Total:
+                <strong id="perkiraan-total">Rp 0</strong>
+            </p>
+
+            <div id="pesan-galat" class="kotak-galat"
+                role="alert" hidden></div>
+
+            <p id="pesan-sukses" class="kotak-sukses"
+                role="status" hidden></p>
+
+            <button type="submit" class="tombol tombol-utama">
+                Kirim Pesanan
+            </button>
+
+        </form>
+    </section>
+
+    <!-- RIWAYAT PESANAN -->
+    <section id="pesanan-saya">
+        <h2>Pesanan Saya</h2>
+
+        <div class="bungkus-tabel tabel-pesanan">
+            <table id="tabel-pesanan">
+                <thead>
+                    <tr>
+                        <th>Waktu</th>
+                        <th>Nama</th>
+                        <th>Menu</th>
+                        <th>Jumlah</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="4">Total Keseluruhan</th>
+                        <td id="total-semua">Rp 0</td>
+                        <td colspan="2" id="jumlah-pesanan">0 pesanan</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <p class="tabel-kosong" hidden>
+            Belum ada pesanan.
+        </p>
+
+        <button type="button" id="kosongkan"
+            class="tombol tombol-garis">
+            Kosongkan Semua
+        </button>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak">
+        <h2>Hubungi Kami</h2>
+
+        <div class="kontak-isi">
+            <ul class="daftar-kontak">
+                <li>
+                    <strong>WhatsApp</strong>
+                    <a href="https://wa.me/628115000000">0811-5000-000</a>
+                </li>
+
+                <li>
+                    <strong>Email</strong>
+                    <a href="mailto:halo@kopibanua.co.id">
+                        halo@kopibanua.co.id
+                    </a>
+                </li>
+
+                <li>
+                    <strong>Telepon</strong>
+                    <a href="tel:+628115000000">+62 811-5000-000</a>
+                </li>
+
+                <li>
+                    <strong>Alamat</strong>
+                    Jl. Sultan Adam No. 12, Banjarmasin
+                </li>
+            </ul>
+
+            <div class="peta">
+                <iframe
+                    src="https://www.google.com/maps?q=Jl.%20Sultan%20Adam%2C%20Banjarmasin&output=embed"
+                    title="Peta lokasi Kopi Banua"
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div>
+        <h3>Kopi Banua</h3>
+        <p>Kopi robusta asli Banjarmasin sejak 2021.</p>
+    </div>
+
+    <div>
+        <h3>Tautan Cepat</h3>
+        <ul>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#pesan">Pesan</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </div>
+
+    <div>
+        <h3>Alamat</h3>
+        <p>Jl. Sultan Adam No. 12, Banjarmasin</p>
+    </div>
+
+    <p class="hak-cipta">
+        &copy; <span id="tahun">2026</span>
+        Kopi Banua. Tugas Pemrograman Web 1.
+    </p>
+</footer>
+
+<a class="wa-mengambang"
+   href="https://wa.me/628115000000"
+   target="_blank" rel="noopener">
+    Pesan via WA
+</a>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

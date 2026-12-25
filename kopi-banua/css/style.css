@@ -1,0 +1,1110 @@
+
+/* =====================================
+   1. RESET DAN DASAR
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cokelat: #6f4227;
+    --cokelat-tua: #422719;
+    --emas: #d9a441;
+    --krem: #f7f1e8;
+    --putih: #ffffff;
+    --teks: #29231e;
+    --abu: #716960;
+    --garis: #e6ddd2;
+    --bayangan: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: var(--krem);
+    color: var(--teks);
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+}
+
+img,
+video {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+section {
+    width: min(1150px, 90%);
+    margin: 0 auto;
+    padding: 75px 0;
+}
+
+section h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 30px;
+    color: var(--cokelat-tua);
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.pengantar {
+    max-width: 750px;
+    text-align: center;
+    margin: 0 auto 35px;
+    color: var(--abu);
+}
+
+.tersembunyi {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.lewati {
+    position: absolute;
+    left: -9999px;
+    top: 10px;
+    background: white;
+    padding: 10px;
+    z-index: 9999;
+}
+
+.lewati:focus {
+    left: 10px;
+}
+
+/* =====================================
+   2. HEADER DAN NAVIGASI
+===================================== */
+
+header {
+    width: 100%;
+    min-height: 80px;
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background: var(--putih);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--bayangan);
+}
+
+.merek {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.merek img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.merek h1 {
+    font-family: "Poppins", sans-serif;
+    font-size: 23px;
+    color: var(--cokelat);
+}
+
+header nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 25px;
+}
+
+header nav a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+header nav a:hover {
+    color: var(--emas);
+}
+
+.tombol-kepala {
+    display: flex;
+    gap: 10px;
+}
+
+.tombol-ikon {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    background: var(--krem);
+    color: var(--cokelat);
+    font-size: 20px;
+}
+
+.tombol-menu {
+    display: none;
+}
+
+/* =====================================
+   3. TOMBOL
+===================================== */
+
+.tombol {
+    display: inline-block;
+    padding: 12px 23px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-weight: 700;
+    transition: 0.2s;
+    text-align: center;
+}
+
+.tombol-utama {
+    background: var(--cokelat);
+    color: white;
+}
+
+.tombol-utama:hover {
+    background: var(--cokelat-tua);
+    transform: translateY(-2px);
+}
+
+.tombol-garis {
+    background: transparent;
+    border-color: var(--cokelat);
+    color: var(--cokelat);
+}
+
+.tombol-garis:hover {
+    background: var(--cokelat);
+    color: white;
+}
+
+/* =====================================
+   4. HERO
+===================================== */
+
+.hero {
+    width: 100%;
+    min-height: 560px;
+    padding: 70px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    background: linear-gradient(120deg, #efe0c9, #f9f4eb);
+}
+
+.hero-teks {
+    max-width: 600px;
+}
+
+.label-kecil {
+    color: var(--cokelat);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(32px, 4vw, 49px);
+    line-height: 1.25;
+    color: var(--cokelat-tua);
+    margin-bottom: 20px;
+}
+
+.hero-teks > p:not(.label-kecil) {
+    color: #65574c;
+    margin-bottom: 28px;
+}
+
+.hero-aksi {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hero-foto img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--bayangan);
+}
+
+/* =====================================
+   5. TENTANG
+===================================== */
+
+.poin-unggul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.poin-unggul li {
+    padding: 30px 20px;
+    background: var(--putih);
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--bayangan);
+}
+
+.poin-unggul h3 {
+    color: var(--cokelat);
+    margin-bottom: 10px;
+}
+
+/* =====================================
+   6. MENU
+===================================== */
+
+#menu {
+    width: 100%;
+    padding: 75px 5%;
+    background: #eee4d7;
+}
+
+.alat-menu {
+    max-width: 1150px;
+    margin: 0 auto 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter button {
+    border: 1px solid var(--cokelat);
+    background: transparent;
+    color: var(--cokelat);
+    padding: 9px 18px;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+.filter button:hover,
+.filter button.aktif {
+    background: var(--cokelat);
+    color: white;
+}
+
+.alat-kanan {
+    display: flex;
+    gap: 10px;
+}
+
+.alat-kanan input,
+.alat-kanan select {
+    padding: 10px 13px;
+    border: 1px solid var(--garis);
+    border-radius: 7px;
+    background: white;
+    color: #29231e;
+    min-width: 150px;
+}
+
+.grid-menu {
+    width: min(1150px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.kartu-menu {
+    overflow: hidden;
+    background: var(--putih);
+    border-radius: 13px;
+    box-shadow: var(--bayangan);
+    transition: transform 0.3s;
+}
+
+.kartu-menu:hover {
+    transform: translateY(-6px);
+}
+
+.kartu-menu > img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: #e6ddd2;
+}
+
+.kartu-menu > img.gambar-error {
+    object-fit: contain;
+    padding: 30px;
+}
+
+.isi-menu {
+    padding: 20px;
+}
+
+.kategori-menu {
+    display: inline-block;
+    color: var(--cokelat);
+    background: #f2e6d5;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.isi-menu h3 {
+    font-family: "Poppins", sans-serif;
+    font-size: 19px;
+    margin: 12px 0 8px;
+}
+
+.isi-menu p {
+    color: var(--abu);
+    font-size: 14px;
+    min-height: 48px;
+}
+
+.isi-menu h4 {
+    color: var(--cokelat);
+    font-size: 19px;
+    margin: 15px 0;
+}
+
+.isi-menu .tombol {
+    width: 100%;
+}
+
+.menu-kosong {
+    text-align: center;
+    padding: 25px;
+    color: var(--abu);
+}
+
+/* =====================================
+   7. TABEL
+===================================== */
+
+.dua-tabel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.bungkus-tabel {
+    overflow-x: auto;
+    background: var(--putih);
+    border-radius: 10px;
+    box-shadow: var(--bayangan);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 420px;
+}
+
+caption {
+    padding: 15px;
+    font-weight: 700;
+    color: var(--cokelat);
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--garis);
+    font-size: 14px;
+}
+
+th {
+    background: #efe3d3;
+    color: var(--cokelat-tua);
+}
+
+tbody tr:hover {
+    background: #faf5ee;
+}
+
+/* =====================================
+   8. GALERI
+===================================== */
+
+.galeri {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.galeri figure {
+    background: var(--putih);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--bayangan);
+}
+
+.galeri img,
+.galeri video {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+}
+
+.galeri figcaption {
+    padding: 15px;
+    text-align: center;
+    color: var(--abu);
+}
+
+/* =====================================
+   9. TESTIMONI
+===================================== */
+
+.grid-testimoni {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.testimoni {
+    background: var(--putih);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--bayangan);
+}
+
+.testimoni blockquote {
+    font-style: italic;
+}
+
+.sumber {
+    margin-top: 18px;
+    font-weight: 700;
+    color: var(--cokelat);
+}
+
+/* =====================================
+   10. PROMO
+===================================== */
+
+.promo {
+    width: 90%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 35px;
+    border-radius: 15px;
+    background: var(--cokelat);
+    color: white;
+    text-align: center;
+}
+
+.promo h2 {
+    font-family: "Poppins", sans-serif;
+    margin-bottom: 10px;
+}
+
+/* =====================================
+   11. FORM PEMESANAN
+===================================== */
+
+#form-pesan {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 13px;
+    background: var(--putih);
+    box-shadow: var(--bayangan);
+}
+
+fieldset {
+    border: 1px solid var(--garis);
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+legend {
+    padding: 0 10px;
+    font-weight: 700;
+    color: var(--cokelat);
+}
+
+#form-pesan label {
+    display: block;
+    font-weight: 600;
+    margin: 13px 0 7px;
+}
+
+#form-pesan input:not([type="radio"]),
+#form-pesan select,
+#form-pesan textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--garis);
+    border-radius: 7px;
+    background: var(--putih);
+    color: var(--teks);
+}
+
+#form-pesan input:focus,
+#form-pesan select:focus,
+#form-pesan textarea:focus {
+    outline: 2px solid var(--emas);
+    border-color: var(--emas);
+}
+
+.petunjuk {
+    font-size: 12px;
+    color: var(--abu);
+    margin-top: 6px;
+}
+
+.pilihan-radio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+#form-pesan .pilihan-radio label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#form-pesan .pilihan-radio input {
+    width: auto;
+}
+
+.perkiraan {
+    background: #f5ecdf;
+    color: var(--cokelat-tua);
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+#perkiraan-total {
+    color: var(--cokelat);
+    font-size: 20px;
+}
+
+#form-pesan > .tombol {
+    width: 100%;
+}
+
+.kotak-galat,
+.kotak-sukses {
+    padding: 13px;
+    border-radius: 7px;
+    margin-bottom: 15px;
+}
+
+.kotak-galat {
+    background: #fce5e5;
+    color: #a21b1b;
+}
+
+.kotak-sukses {
+    background: #e0f4e4;
+    color: #17652b;
+}
+
+/* =====================================
+   12. RIWAYAT PESANAN
+===================================== */
+
+.tabel-pesanan {
+    margin-bottom: 20px;
+}
+
+.tombol-hapus {
+    background: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 12px;
+}
+
+.tombol-hapus:hover {
+    background: #922b21;
+}
+
+.tabel-kosong {
+    padding: 20px;
+    text-align: center;
+    color: var(--abu);
+}
+
+#kosongkan {
+    margin-top: 15px;
+}
+
+/* =====================================
+   13. KONTAK
+===================================== */
+
+.kontak-isi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.daftar-kontak {
+    list-style: none;
+    background: var(--putih);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--bayangan);
+}
+
+.daftar-kontak li {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--garis);
+    overflow-wrap: anywhere;
+}
+
+.daftar-kontak li:last-child {
+    border-bottom: none;
+}
+
+.daftar-kontak strong {
+    display: block;
+    color: var(--cokelat);
+    margin-bottom: 5px;
+}
+
+.daftar-kontak a {
+    color: var(--cokelat);
+}
+
+.peta iframe {
+    width: 100%;
+    height: 300px;
+    border: 0;
+    border-radius: 12px;
+}
+
+/* =====================================
+   14. FOOTER
+===================================== */
+
+footer {
+    background: #35251b;
+    color: white;
+    padding: 45px 7% 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+footer h3 {
+    font-family: "Poppins", sans-serif;
+    margin-bottom: 12px;
+}
+
+footer ul {
+    list-style: none;
+}
+
+footer a {
+    color: #e8cda9;
+}
+
+footer a:hover {
+    color: white;
+}
+
+.hak-cipta {
+    grid-column: 1 / -1;
+    border-top: 1px solid #705c4d;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* =====================================
+   15. WHATSAPP
+===================================== */
+
+.wa-mengambang {
+    display: none;
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    background: #168b48;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 30px;
+    z-index: 900;
+    box-shadow: var(--bayangan);
+    font-weight: 700;
+}
+
+/* =====================================
+   16. MODE GELAP
+===================================== */
+
+body.gelap {
+    --krem: #1c1b19;
+    --putih: #292724;
+    --teks: #f4eee7;
+    --abu: #c0b5a9;
+    --garis: #49423a;
+    --cokelat: #d6a36c;
+    --cokelat-tua: #edc69b;
+
+    background: #1c1b19;
+    color: var(--teks);
+}
+
+body.gelap header {
+    background: #292724;
+}
+
+body.gelap #menu {
+    background: #24211e;
+}
+
+body.gelap .hero {
+    background: #30271f;
+}
+
+body.gelap .hero-teks > p:not(.label-kecil) {
+    color: #e0d1c2;
+}
+
+body.gelap .alat-kanan input,
+body.gelap .alat-kanan select {
+    background: #292724;
+    color: white;
+    border-color: #49423a;
+}
+
+body.gelap th,
+body.gelap .perkiraan {
+    background: #40372e;
+    color: white;
+}
+
+body.gelap tbody tr:hover {
+    background: #39332d;
+}
+
+body.gelap .filter button {
+    color: var(--cokelat-tua);
+    border-color: var(--cokelat);
+}
+
+body.gelap .filter button.aktif {
+    background: var(--cokelat);
+    color: #21180f;
+}
+
+body.gelap .tombol-garis {
+    color: var(--cokelat);
+    border-color: var(--cokelat);
+}
+
+body.gelap .tombol-utama {
+    background: #8d5a32;
+    color: white;
+}
+
+body.gelap #form-pesan input,
+body.gelap #form-pesan select,
+body.gelap #form-pesan textarea {
+    background: #34312d;
+    color: white;
+}
+
+body.gelap .kategori-menu {
+    background: #49392a;
+}
+
+/* =====================================
+   17. RESPONSIVE TABLET
+===================================== */
+
+@media (max-width: 900px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    header nav ul {
+        gap: 14px;
+    }
+
+    .hero {
+        padding: 55px 5%;
+        gap: 25px;
+    }
+
+    .grid-menu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .poin-unggul {
+        gap: 12px;
+    }
+
+    .dua-tabel {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   18. RESPONSIVE HP
+===================================== */
+
+@media (max-width: 650px) {
+
+    html {
+        scroll-padding-top: 75px;
+    }
+
+    section {
+        width: 90%;
+        padding: 50px 0;
+    }
+
+    section h2 {
+        font-size: 25px;
+    }
+
+    header {
+        min-height: 70px;
+        padding: 10px 5%;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .merek img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .merek h1 {
+        font-size: 19px;
+    }
+
+    .tombol-menu {
+        display: block;
+    }
+
+    header nav {
+        width: 100%;
+    }
+
+    header nav ul {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--putih);
+        border-top: 1px solid var(--garis);
+    }
+
+    header nav ul.terbuka {
+        display: flex;
+    }
+
+    header nav li {
+        border-bottom: 1px solid var(--garis);
+    }
+
+    header nav a {
+        display: block;
+        padding: 12px 5px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 6%;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .hero-aksi {
+        justify-content: center;
+    }
+
+    .hero-foto img {
+        height: 250px;
+    }
+
+    .poin-unggul {
+        grid-template-columns: 1fr;
+    }
+
+    #menu {
+        padding: 50px 5%;
+    }
+
+    .alat-menu {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter {
+        justify-content: center;
+    }
+
+    .filter button {
+        padding: 8px 13px;
+        font-size: 13px;
+    }
+
+    .alat-kanan {
+        flex-direction: column;
+    }
+
+    .alat-kanan input,
+    .alat-kanan select {
+        width: 100%;
+    }
+
+    .grid-menu {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .kartu-menu > img {
+        height: 230px;
+    }
+
+    .galeri {
+        grid-template-columns: 1fr;
+    }
+
+    .galeri img,
+    .galeri video {
+        height: 230px;
+    }
+
+    .grid-testimoni {
+        grid-template-columns: 1fr;
+    }
+
+    .promo {
+        padding: 25px 18px;
+    }
+
+    #form-pesan {
+        padding: 18px;
+    }
+
+    fieldset {
+        padding: 15px;
+    }
+
+    .pilihan-radio {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .kontak-isi {
+        grid-template-columns: 1fr;
+    }
+
+    .peta iframe {
+        height: 250px;
+    }
+
+    footer {
+        grid-template-columns: 1fr;
+        padding: 35px 7% 20px;
+        gap: 22px;
+    }
+
+    .hak-cipta {
+        grid-column: auto;
+    }
+
+    .wa-mengambang {
+        display: block;
+    }
+
+    .bungkus-tabel {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   19. RESPONSIVE HP KECIL
+===================================== */
+
+@media (max-width: 390px) {
+
+    .hero h2 {
+        font-size: 26px;
+    }
+
+    .hero-foto img {
+        height: 210px;
+    }
+
+    .merek h1 {
+        font-size: 17px;
+    }
+
+    .filter {
+        gap: 7px;
+    }
+
+    .filter button {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    .isi-menu {
+        padding: 16px;
+    }
+
+    #form-pesan {
+        padding: 14px;
+    }
+}
