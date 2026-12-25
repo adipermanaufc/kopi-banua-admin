@@ -10,19 +10,19 @@
 </head>
 
 <body class="bg-body-tertiary">
-  <!-- NAVBAR: sama dengan index.html, hanya tautan aktif yang berbeda -->
+  <!-- NAVBAR -->
   <nav class="navbar navbar-expand-md bg-primary" data-bs-theme="dark">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">Admin Kopi Banua</a>
+      <a class="navbar-brand fw-bold" href="admin.html">Admin Kopi Banua</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAdmin"
         aria-controls="menuAdmin" aria-expanded="false" aria-label="Buka menu">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="menuAdmin">
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="admin.html">Dashboard</a></li>
           <li class="nav-item"><a class="nav-link active" aria-current="page" href="produk.html">Produk</a></li>
-          <li class="nav-item"><a class="nav-link" href="../kopi-banua/index.html">Lihat Etalase</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Lihat Etalase</a></li>
         </ul>
         <!-- Tombol mode gelap -->
         <button class="btn btn-sm btn-outline-light ms-md-3 my-2 my-md-0" id="tombol-tema" type="button">Mode Gelap</button>
@@ -34,45 +34,49 @@
     <h1 class="h3 mb-4">Produk</h1>
 
     <div class="row g-4">
-      <!-- FORM: tambah produk dengan validasi Bootstrap -->
-      <div class="col-lg-5">
+      <!-- FORM TAMBAH PRODUK -->
+      <div class="col-lg-4">
         <div class="card shadow-sm">
           <div class="card-header text-bg-success py-3">
             <h2 class="h5 mb-0">Tambah Produk</h2>
           </div>
           <div class="card-body">
-            <form id="form-produk" class="needs-validation" novalidate>
+            <form id="form-produk" novalidate>
               <div class="mb-3">
                 <label for="nama-produk" class="form-label">Nama Produk</label>
-                <input type="text" class="form-control" id="nama-produk" required minlength="3">
-                <div class="invalid-feedback">Nama produk minimal 3 huruf.</div>
+                <input type="text" class="form-control" id="nama-produk" required>
+                <div class="invalid-feedback">Nama produk wajib diisi.</div>
               </div>
+
               <div class="mb-3">
                 <label for="harga-produk" class="form-label">Harga</label>
                 <div class="input-group has-validation">
                   <span class="input-group-text">Rp</span>
-                  <input type="number" class="form-control" id="harga-produk" required min="1000">
-                  <div class="invalid-feedback">Harga minimal Rp1.000.</div>
+                  <input type="number" class="form-control" id="harga-produk" min="1000" step="500" required>
+                  <div class="invalid-feedback">Masukkan harga minimal Rp 1.000.</div>
                 </div>
               </div>
+
               <div class="mb-3">
                 <label for="kategori-produk" class="form-label">Kategori</label>
                 <select class="form-select" id="kategori-produk" required>
                   <option value="">Pilih...</option>
-                  <option>Kopi</option>
-                  <option>Non-Kopi</option>
-                  <option>Camilan</option>
+                  <option value="Kopi">Kopi</option>
+                  <option value="Non-Kopi">Non-Kopi</option>
+                  <option value="Camilan">Camilan</option>
+                  <option value="Makanan">Makanan</option>
                 </select>
-                <div class="invalid-feedback">Pilih salah satu kategori.</div>
+                <div class="invalid-feedback">Pilih kategori produk.</div>
               </div>
+
               <button type="submit" class="btn btn-success">Simpan Produk</button>
             </form>
           </div>
         </div>
       </div>
 
-      <!-- TABEL: daftar produk -->
-      <div class="col-lg-7">
+      <!-- TABEL DAFTAR PRODUK -->
+      <div class="col-lg-8">
         <div class="card shadow-sm">
           <div class="card-header text-bg-primary d-flex justify-content-between align-items-center py-3">
             <h2 class="h5 mb-0">Daftar Produk</h2>
@@ -88,7 +92,9 @@
                   <th class="text-end">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="isi-produk"></tbody>
+              <tbody id="isi-produk">
+                <!-- Data produk akan dimuat di sini -->
+              </tbody>
             </table>
           </div>
         </div>
